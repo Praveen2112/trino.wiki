@@ -68,12 +68,12 @@ comparison rules in Subclause 8.2, “<comparison predicate>”.
 * For connector which doesn't comes under this specification (like Hive) we should do a case insensitive matching.(including legacy connectors).
 
 ### Approach 1 : 
-    These specifications can be applied at the SQL language level so after the query has been parsed we can capture the normalized value (as per the spec) in a plain `String` and pass it to the connector. This approach requires to remove the check and transformation of the input String to lower case irrespective whether it is delimited or not.
+These specifications can be applied at the SQL language level so after the query has been parsed we can capture the normalized value (as per the spec) in a plain `String` and pass it to the connector. This approach requires to remove the check and transformation of the input String to lower case irrespective whether it is delimited or not.
 
 ### Approach 2 :
-    Similar to an `Identifier` in AST we can create an object `Name` which maintains the raw string and a boolean to represent whether it is delimited or not and we pass this object to the connector. This approach involves changing all the APIs to move from String to this new object (for Metadata, AccessControl APIs)
+Similar to an `Identifier` in AST we can create an object `Name` which maintains the raw string and a boolean to represent whether it is delimited or not and we pass this object to the connector. This approach involves changing all the APIs to move from String to this new object (for Metadata, AccessControl APIs)
 
 ### Column Matching:
-     Table and Schemas are matched by the connector whereas the column matching is performed by the query engine. So now matching of columns should be performed as per the spec instead of the legacy way. We need to add a session property to maintain the legacy way of matching the column. 
+Table and Schemas are matched by the connector whereas the column matching is performed by the query engine. So now matching of columns should be performed as per the spec instead of the legacy way. We need to add a session property to maintain the legacy way of matching the column. 
 
 
