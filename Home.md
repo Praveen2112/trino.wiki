@@ -1,1 +1,1 @@
-Welcome to the presto wiki!
+Welcome to the trino wiki!
